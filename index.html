@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Graph and solve polynomial and rational equations and inequalities with sign intervals, holes, and poles.">
+  <title>Polynomial and Rational Explorer</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+  <div class="heading">
+    <div><h1>Polynomial and Rational Explorer</h1><p>Graph and solve polynomial and rational equations and inequalities with sign intervals, holes, and poles.</p></div>
+    <a href="https://github.com/netcodermike/polynomial-rational-explorer">Project source ↗</a>
+  </div>
+  <div class="workspace">
+    <section class="panel stage" aria-label="Project workspace">
+      <canvas id="plot" width="810" height="475" role="img" aria-label="Mathematical graph">Mathematical graph</canvas><p id="reading" role="status"></p>
+<div class="chart-key" aria-label="Graph legend">
+<span><i style="--swatch:#c5a0ff"></i>P(x) / Q(x)</span>
+<span><i style="--swatch:#eebc7d"></i>Target</span>
+<span><i style="--swatch:#75e1d35a"></i>Solution intervals</span>
+<span><i style="--swatch:#f09aba"></i>Vertical asymptote</span>
+</div>
+<section class="summary" aria-labelledby="break-heading">
+<h2 id="break-heading">Boundary points</h2>
+<p id="no-breakpoints" hidden>No finite boundary points.</p>
+<ul id="breakpoints"></ul>
+<table><thead><tr><th scope="col">Open interval</th><th scope="col">Sign vs. target</th><th scope="col">In solution</th></tr></thead>
+<tbody id="sign-rows"></tbody></table>
+</section>
+    </section>
+    <section class="panel controls" aria-label="Controls">
+      <form id="controls">
+<label>Example <select id="example"><option value="holes">Hole and pole</option><option value="repeated">Repeated roots</option>
+<option value="reference">Equation against a target</option><option value="pole">Two vertical asymptotes</option></select></label>
+<label>Numerator P(x) <input id="numerator" type="text" maxlength="220" required autocomplete="off" spellcheck="false"></label>
+<label>Denominator Q(x) <input id="denominator" type="text" maxlength="220" placeholder="1" autocomplete="off" spellcheck="false"></label>
+<div class="pair"><label>Relation <select id="relation"><option value="=">=</option><option value="&lt;">&lt;</option>
+<option value="&lt;=">≤</option><option value="&gt;">&gt;</option><option value="&gt;=">≥</option></select></label>
+<label>Target <input id="target" type="number" step="any" required></label></div>
+
+<fieldset><legend>Plot bounds</legend>
+<div class="pair"><label>x minimum <input id="xmin" type="number" step="any" required></label>
+<label>x maximum <input id="xmax" type="number" step="any" required></label></div>
+<div class="pair"><label>y minimum <input id="ymin" type="number" step="any" required></label>
+<label>y maximum <input id="ymax" type="number" step="any" required></label></div>
+</fieldset>
+
+<button type="submit">Solve and graph</button>
+<p>Enter terms such as <code>x^2-4</code> or coefficients <code>1, 0, -4</code>. Leave the denominator blank for a polynomial.</p>
+<p class="error" id="error" role="alert"></p>
+</form>
+    </section>
+  </div>
+</main>
+</body>
+</html>
